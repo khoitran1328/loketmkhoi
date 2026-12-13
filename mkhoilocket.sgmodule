@@ -22,7 +22,7 @@ DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [URL Rewrite]
-# CHUYỂN HƯỚNG AI VỀ SERVER RENDER CỦA BẠN
+# Đã sửa regex: dấu chấm (.) thành (.*)
 ^https?://us-central1-locket-4252a\.cloudfunctions\.net/(generateFilteredImage|generateFilter|applyFilter|aiFilter|getFilters|createFilter|changeProfileInfo).* https://locketai-bnul.onrender.com/generateFilteredImage 307
 
 [Header Rewrite]
@@ -45,7 +45,7 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 ^https?://api\.locketcamera\.com/.+ header-del If-Modified-Since
 
 [Script]
-# GỌI SCRIPT XỬ LÝ VIP TỪ GITHUB CỦA BẠN
+# Giữ nguyên link .js bạn đã điền đúng
 locket_rc = type=http-response,pattern=^https?://api\.revenuecat\.com/.+/(receipts|subscribers),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/locketai2/main/locket.js
 locket_fb = type=http-response,pattern=^https?://firebaseremoteconfig\.googleapis\.com/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/locketai2/main/locket.js
 
@@ -53,5 +53,5 @@ locket_fb = type=http-response,pattern=^https?://firebaseremoteconfig\.googleapi
 firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
-# ĐÃ THÊM DOMAIN RENDER VÀO DANH SÁCH GIẢI MÃ
+# Đã sửa: bỏ https:// khỏi domain render
 hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, locketai-bnul.onrender.com
