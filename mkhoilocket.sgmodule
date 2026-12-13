@@ -22,8 +22,8 @@ DOMAIN-SUFFIX,sentry.io,REJECT
 DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 
 [URL Rewrite]
-# Chuyển hướng yêu cầu AI đến server của bạn
-^https?://us-central1-locket-4252a\.cloudfunctions\.net/(generateFilteredImage|generateFilter|applyFilter|aiFilter|getFilters|createFilter|changeProfileInfo). https://locketai-bnul.onrender.com/generateFilteredImage 307
+# CHUYỂN HƯỚNG AI VỀ SERVER RENDER CỦA BẠN
+^https?://us-central1-locket-4252a\.cloudfunctions\.net/(generateFilteredImage|generateFilter|applyFilter|aiFilter|getFilters|createFilter|changeProfileInfo).* https://locketai-bnul.onrender.com/generateFilteredImage 307
 
 [Header Rewrite]
 ^https?://api\.revenuecat\.com/.+/(receipts|subscribers) header-del x-revenuecat-etag
@@ -45,12 +45,13 @@ DOMAIN-SUFFIX,ingest.sentry.io,REJECT
 ^https?://api\.locketcamera\.com/.+ header-del If-Modified-Since
 
 [Script]
-# Gọi script xử lý VIP (thay bằng link Raw của bạn)
+# GỌI SCRIPT XỬ LÝ VIP TỪ GITHUB CỦA BẠN
 locket_rc = type=http-response,pattern=^https?://api\.revenuecat\.com/.+/(receipts|subscribers),requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/locketai2/main/locket.js
-locket_fb = type=http-response,pattern=^https?://firebaseremoteconfig\.googleapis\.com/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/locketai2/main/locket.js]
+locket_fb = type=http-response,pattern=^https?://firebaseremoteconfig\.googleapis\.com/.+,requires-body=true,max-size=-1,script-path=https://raw.githubusercontent.com/khoitran1328/locketai2/main/locket.js
 
 [Host]
 firebaseremoteconfigrealtime.googleapis.com = 0.0.0.0
 
 [MITM]
-hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, https://locketai-bnul.onrender.com
+# ĐÃ THÊM DOMAIN RENDER VÀO DANH SÁCH GIẢI MÃ
+hostname = %APPEND% -firebasestorage.googleapis.com, -*.firebasestorage.app, -storage.googleapis.com, -*.appspot.com, -firebaseinstallations.googleapis.com, -identitytoolkit.googleapis.com, -securetoken.googleapis.com, api.revenuecat.com, firebaseremoteconfig.googleapis.com, api.locketcamera.com, us-central1-locket-4252a.cloudfunctions.net, locketai-bnul.onrender.com
